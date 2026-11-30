@@ -132,7 +132,7 @@ if profile:
 
     st.divider()
     st.subheader("3. Where to go next")
-    c1, c2, c3, c4, c5 = st.columns(5)
+    c1, c2, c3, c4, c5, c6 = st.columns(6)
     with c1:
         st.page_link("pages/1_Study_Plan.py", label="📅 Study Plan", icon="📅")
     with c2:
@@ -143,5 +143,7 @@ if profile:
         st.page_link("pages/4_Progress.py", label="Progress", icon="📊")
     with c5:
         st.page_link("pages/5_Resource_Library.py", label="Resource Library", icon="📁")
+    with c6:
+        st.page_link("pages/6_About_Author.py", label="About Author", icon="👤")
 else:
     st.info("Fill out your profile above and click **Generate My Plan** to get started.")

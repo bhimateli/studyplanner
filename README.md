@@ -5,6 +5,8 @@ Python Developer, Data Scientist, DevOps Engineer, Scrum Master, and Product Man
 plan also rotates in the four tracks every candidate gets asked about: Cloud, Kubernetes, CI/CD,
 and Databases.
 
+**Author:** Bhimashankar Teli · bteli.selenium@gmail.com · +91 9632419419
+
 ## Run locally
 
 ```
