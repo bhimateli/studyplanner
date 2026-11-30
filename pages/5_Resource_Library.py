@@ -19,6 +19,14 @@ st.caption("Important PDFs (interview guides, cheat-sheets, reference material) 
 
 if is_admin:
     st.subheader("⬆️ Upload a new PDF (admin only)")
+    st.warning(
+        "⚠️ **This file only lives on this app's running container until it's committed to GitHub.** "
+        "On Streamlit Community Cloud, any restart/redeploy wipes files that aren't in the repo. After "
+        "uploading, download the file below and, from your local clone, run:\n\n"
+        "```\ngit add data/pdf_library\ngit commit -m \"Add resource: <name>\"\ngit push\n```\n\n"
+        "then redeploy (or let auto-deploy pick up the commit) so it survives.",
+        icon="⚠️",
+    )
     with st.form("upload_pdf_form", clear_on_submit=True):
         domain = st.selectbox("Domain area", ALL_DOMAINS)
         uploaded = st.file_uploader("Choose a PDF", type=["pdf"])
@@ -32,7 +40,10 @@ if is_admin:
                 requester_is_admin=True, allowed_domains=ALL_DOMAINS,
             )
             if ok:
-                st.success(msg)
+                st.success(
+                    f"{msg} Remember: download it below and git add/commit/push + redeploy to make it "
+                    "permanent - see the warning above."
+                )
             else:
                 st.error(msg)
     st.divider()
